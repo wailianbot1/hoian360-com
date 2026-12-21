@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BepInEx 插件不生效、汉化乱码与黑屏闪退怎么一起排查？HS2 与 AI少女 补丁环境自检清单</title>
+<meta name="description" content="BepInEx 插件不生效、汉化乱码与黑屏闪退怎么一起排查？HS2 与 AI少女 补丁环境自检清单">
+<link rel="canonical" href="https://wailianbot1.github.io/hoian360-com/hoian360-bepinex-plugin-crash-fix.html">
+<meta name="robots" content="index, follow">
+<style>body{margin:0 auto;max-width:820px;padding:16px;background:#f6f8fb;color:#222;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}a{color:#1f5fbf}</style>
+</head>
+<body>
+<p><a href="https://wailianbot1.github.io/hoian360-com/">资料笔记</a></p>
+<h1>BepInEx 插件不生效、汉化乱码与黑屏闪退怎么一起排查？HS2 与 AI少女 补丁环境自检清单</h1>
+<p>在游玩 Honey Select 2（甜心选择2，HS2）、AI少女 以及 Room Girl 等基于 Unity 引擎的 3D 作品时，绝大多数玩家都会接触到 BepInEx 插件框架和中文汉化补丁。但实际操作中，经常会出现几个看起来互不相关、其实根源相同的故障：进游戏还是日文、部分菜单显示方块乱码、人物卡导入后缺失贴图，或者双击启动直接黑屏闪退。与其盲目重装整个几十 GB 的整合包，不如按下面这份自检清单从底层到上层逐项排查。</p>
+<p>声明：本文及所链接资料站均与 ILLUSION、ILLGAMES 无隶属关系；涉及的全部作品均仅支持 PC（Windows），没有手机版。</p>
+<h2>一、先确认安装路径与目录层级没有放错</h2>
+<p>BepInEx 框架依赖根目录下的引导文件（如 winhttp.dll 和 doorstop_config.ini）在游戏启动瞬间完成挂载。如果目录层级不对，整个插件体系根本不会被加载，后续所有汉化与扩展都会失效。</p>
+<ol><li><strong>检查纯英文短路径</strong>：确保游戏放在类似 D:\Games\HS2 的目录中，避免桌面、下载文件夹或包含中文、特殊标点的多层路径。</li><li><strong>检查是否多套了一层文件夹</strong>：把压缩包解压到根目录时，常见失误是出现了 BepInEx\BepInEx 这样的双层嵌套。正确结构应当是游戏主程序（.exe）与 BepInEx 文件夹处于同一级。</li><li><strong>排查安全软件拦截</strong>：部分杀毒软件会把引导用的 dll 文件静默移入隔离区，导致游戏虽然能打开，但汉化和插件全部失效。遇到这种情况先去隔离区恢复并添加目录信任。</li></ol>
+<p>更多针对汉化目录放置和编码异常的细节，可参考站内的 <a href="https://www.hoian360.com/hanhua-patch.html?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1219">汉化补丁安装与不生效排查指南</a>。</p>
+<h2>二、排查黑屏、白屏转圈与启动闪退</h2>
+<p>如果装完新插件后游戏干脆进不去，或者在加载界面长时间白屏转圈，通常不是游戏本体损坏，而是插件版本冲突、显存不足或运行库缺失：</p>
+<ul><li><strong>定位冲突插件</strong>：将 BepInEx\plugins 中最近新增的 dll 临时移到备份文件夹，再尝试启动游戏。只要移除后恢复正常，就能迅速锁定是哪个插件版本与当前游戏不匹配。</li><li><strong>核对显卡与运行库</strong>：双显卡笔记本必须手动指定高性能独立显卡；同时确认系统已安装常见的 Visual C++ 运行库和 .NET 运行环境。</li><li><strong>查看日志文件</strong>：打开 BepInEx 文件夹下的 LogOutput.log，搜索 Error 或 Exception 字样，能直接看到报错来自哪一个组件。</li></ul>
+<p>若遇到更复杂的启动崩溃或画面卡顿，可以按症状对照 <a href="https://www.hoian360.com/black-screen-crash.html?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1219">HS2、AI少女黑屏、白屏、闪退排查清单</a> 一步步排除。</p>
+<h2>三、动手改插件前，先备份存档与人物卡</h2>
+<p>很多玩家在清理 BepInEx 缓存或覆盖新版补丁时，一不小心把 UserData 目录也一并覆盖，结果辛辛苦苦收集的人物卡、服装预设和进度存档全部丢失。无论准备升级汉化还是更换整合包，动手前都应先把存档目录完整复制到其他分区。具体文件夹位置与换机迁移步骤，请参考 <a href="https://www.hoian360.com/save-location.html?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1219">AI少女、HS2 存档位置与备份迁移说明</a>。</p>
+<p>如果你同时也在玩 Room Girl，需要注意它的存档路径与插件结构虽然思路相近，但插件文件不能直接和 HS2、AI少女 混用，具体配置与存放目录可查看 <a href="https://www.hoian360.com/room-girl.html?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1219">Room Girl 配置要求与人物卡存档指南</a>。</p>
+<h2>四、获取更新与查阅外网文档的实用建议</h2>
+<p>在查找插件更新说明或海外社区排查帖时，如果遇到网页打不开或连接超时，可以通过 <a href="https://xiaoyaog.com/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1219">逍遥阁</a> 保持稳定的网络访问环境。想省去自己反复折腾零散补丁的时间，直接获取整理好的版本、更新日志与新手入门说明，建议前往 <a href="https://illusiong.com/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hoian360_1221">illusiong.com 主站</a> 查看最新内容。</p>
+<p>只要牢记「英文短路径、目录不嵌套、改前先备份、冲突二分法」这四条原则，90% 以上的 BepInEx 汉化与闪退问题都能在十分钟内定位并解决。</p>
+</body>
+</html>
