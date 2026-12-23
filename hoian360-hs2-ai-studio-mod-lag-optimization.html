@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Honey Select 2 与 AI少女 笔记本独显切换、Studio 场景卡顿与显存爆掉怎么优化？实用提帧清单</title>
+<meta name="description" content="Honey Select 2 与 AI少女 笔记本独显切换、Studio 场景卡顿与显存爆掉怎么优化？实用提帧清单">
+<link rel="canonical" href="https://wailianbot1.github.io/hoian360-com/hoian360-hs2-ai-studio-mod-lag-optimization.html">
+<meta name="robots" content="index, follow">
+<style>body{margin:0 auto;max-width:820px;padding:16px;background:#f6f8fb;color:#222;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}a{color:#1f5fbf}</style>
+</head>
+<body>
+<p><a href="https://wailianbot1.github.io/hoian360-com/">资料笔记</a></p>
+<h1>Honey Select 2 与 AI少女 笔记本独显切换、Studio 场景卡顿与显存爆掉怎么优化？实用提帧清单</h1>
+<p>不少玩家在使用笔记本电脑或中端台式机游玩 Honey Select 2（甜心选择2）与 AI少女 时，都会碰到类似困扰：明明显卡性能达标，但一进入主界面就掉到十几帧，或者打开 Studio 加载几个高精度人物卡与灯光场景后，风扇狂转、画面卡顿甚至直接崩溃闪退。其实这类问题大多不是电脑跑不动，而是显卡调用策略、分辨率缩放与材质加载设置没有调好。本文整理了一套可直接照做的优化清单，帮你稳住帧率并减少显存溢出。先作说明：本文及 <a href="https://www.hoian360.com/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1219">Illusion游戏资料库</a> 均与 ILLUSION、ILLGAMES 无隶属关系，文中涉及的 I社 3D 作品仅支持 PC（Windows），没有手机版。</p>
+<h2>一、第一步必查：笔记本是否正确调用了独立显卡</h2>
+<p>双显卡笔记本（核显 + 独显）最容易出现“高配电脑玩成幻灯片”的情况，因为 Windows 默认可能把 Unity 引擎老程序分配给省电的集成显卡。</p>
+<ol><li><strong>在 Windows 图形设置中手动指定高性能显卡</strong>：打开系统设置 → 显示 → 图形，分别浏览并添加游戏主程序以及 Studio 主程序，将它们的图形首选项全部改为“高性能”（对应独立显卡）。</li><li><strong>显卡控制面板同步调整</strong>：在独显控制面板的程序设置里，为游戏主程序开启“最高性能优先”的电源管理模式，并关闭不必要的全局强制抗锯齿，避免与游戏内后处理插件叠加消耗性能。</li><li><strong>插电并切换性能模式</strong>：笔记本仅靠电池供电时会大幅限制显卡功耗，游玩 3D 场景前务必接通电源适配器，并在品牌控制中心切换至平衡或性能档位。关于基础硬件门槛，可对照 <a href="https://www.hoian360.com/illusion-system-requirements.html?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1219">I社游戏电脑配置要求</a> 先行自查。</li></ol>
+<h2>二、游戏内画质与插件项减负：优先关掉最吃显存的三项</h2>
+<p>在 Honey Select 2 与 AI少女 的画面设置里，并不是所有特效对观感提升都一样，下面几项对显存和帧率影响最大，中端显卡建议优先调低：</p>
+<ol><li><strong>渲染分辨率与窗口模式</strong>：在 2K 或 4K 屏幕上，如果显存只有 6 GB～8 GB，建议先将游戏内分辨率设为 1080p，并关闭高倍超采样，流畅度通常能直接翻倍。</li><li><strong>阴影质量与实时反射</strong>：实时软阴影、环境光遮蔽（SSAO）和景深特效在多人同屏或复杂室内场景中开销极高。日常游玩或摆拍调试阶段，可以先降低阴影精度、关闭实时镜面反射，等需要出图时再临时拉高。</li><li><strong>人物卡高模服饰与动态骨骼</strong>：部分第三方高精度角色卡附带大量 4K 贴图饰品和复杂物理骨骼，在 Studio 里同时载入多名高模角色极易触发显存爆掉。建议按场景需要精简饰品，不用的角色先隐藏或清理缓存。关于人物卡导入与常见异常，可查阅 <a href="https://www.hoian360.com/hs2-character-card.html?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1219">HS2 人物卡路径与异常排查</a>。</li></ol>
+<h2>三、Studio 闪退与内存溢出的兜底排查</h2>
+<p>如果加载场景时画面突然定格、报错退出或黑屏，除了调低画质，还应检查两处系统配置：</p>
+<ol><li><strong>检查虚拟内存（页面文件）</strong>：16 GB 物理内存加载大型整合包时非常容易吃满，切勿关闭 Windows 虚拟内存，建议在固态硬盘上设置系统托管或至少 16 GB 以上的页面文件作为缓冲。</li><li><strong>分批排查插件冲突</strong>：画质增强类插件如果重复安装或版本不匹配，不仅拖慢帧率，还会引发 Unity 引擎崩溃。遇到启动或加载即闪退时，可对照 <a href="https://www.hoian360.com/black-screen-crash.html?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1219">黑屏白屏与闪退排查步骤</a> 逐步排除。</li></ol>
+<p>想进一步对比两部作品的画风差异、核心玩法与日常排查技巧，推荐继续阅读 <a href="https://www.hoian360.com/honey-select-2.html?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1219">Honey Select 2 专题页</a> 与 <a href="https://www.hoian360.com/ai-shoujo.html?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1219">AI少女 专题页</a>。在查阅海外画质插件说明、显卡驱动更新或技术文档时，如需稳定的网络环境，可使用 <a href="https://xiaoyaog.com/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1219">逍遥阁网络工具</a> 辅助访问。更多完整作品整理与版本说明，也可直接前往主站 <a href="https://illusiong.com/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hoian360_1223">illusiong.com</a> 核对。</p>
+</body>
+</html>
