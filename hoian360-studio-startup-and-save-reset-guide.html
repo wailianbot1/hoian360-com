@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI少女 / Honey Select 2 工作室（Studio）启动卡死、场景打不开与插件冲突排查全指南</title>
+<meta name="description" content="AI少女 / Honey Select 2 工作室（Studio）启动卡死、场景打不开与插件冲突排查全指南">
+<link rel="canonical" href="https://wailianbot1.github.io/hoian360-com/hoian360-studio-startup-and-save-reset-guide.html">
+<meta name="robots" content="index, follow">
+<style>body{margin:0 auto;max-width:820px;padding:16px;background:#f6f8fb;color:#222;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}a{color:#1f5fbf}</style>
+</head>
+<body>
+<p><a href="https://wailianbot1.github.io/hoian360-com/">资料笔记</a></p>
+<h1>AI少女 / Honey Select 2 工作室（Studio）启动卡死、场景打不开与插件冲突排查全指南</h1>
+<p>在《AI少女》与《Honey Select 2》（HS2）的日常游玩里，工作室模式（Studio）是自由摆拍、搭建场景与自定义灯光的核心入口。但相比主程序，Studio 启动时需要一次性索引大量服装、道具、地图与扩展插件，因此也最容易出现「双击没反应」「一直卡在启动界面」「读取场景报错或模型消失」以及「刚装完新插件就闪退」等问题。本文整理了一套按优先级排序的排查手册，帮助你在不破坏原有素材的前提下快速恢复稳定。声明：本文为玩家向技术资料整理，与 ILLUSION、ILLGAMES 无隶属关系；《AI少女》与《Honey Select 2》仅支持 PC（Windows），没有手机版。</p>
+<h2>一、先判断是「加载慢」还是「真正卡死」</h2>
+<p>很多玩家第一次往游戏里放入大量扩展包后，打开 Studio 发现黑屏或停在白底加载画面两三分钟，就立刻强制结束进程，其实其中相当一部分属于正常的索引耗时：</p>
+<ol><li>机械硬盘或资源包过多时，首次启动建立缓存可能需要 1 至 5 分钟；此时打开任务管理器，如果看到磁盘读写或内存占用仍在持续跳动，说明程序正在读取资源，耐心等待即可。</li><li>如果内存占用长期停滞不变、CPU 占用掉回 0%，或者直接弹出 Unity 报错窗口并关闭，则属于真正的启动卡死或崩溃。更详细的启动阶段现象对照，可先查阅 <a href="https://www.hoian360.com/studio-startup.html?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1226">AI少女 / HS2 工作室启动卡死与场景加载排查页</a>。</li></ol>
+<h2>二、Studio 启动卡死与打不开的 5 步排查顺序</h2>
+<p>当确认属于异常卡死后，建议按从外到内、由轻到重的顺序逐项排除：</p>
+<ol><li>核对目录路径与启动器：确保游戏根目录位于纯英文短路径（例如 D:\Games\HS2），不要放在带中文、全角符号或权限受限的系统目录里，并用对应的 Studio 启动程序（而非直接双击损坏的快捷方式）进入。</li><li>检查独显调用与虚拟内存：笔记本电脑经常把 Studio 主程序误判为普通软件而交给核显渲染，导致初始化显存不足直接崩溃。请在 Windows 图形设置中为 Studio 单独指定高性能独显，并将系统页面文件（虚拟内存）设为系统托管或 16GB 以上。</li><li>查看 BepInEx/LogOutput.log 末尾报错：这是定位问题最省时的一步。打开日志文件拉到最底端，如果反复出现某一个插件的 MissingMethodException、FileNotFoundException 或 NullReferenceException，基本就能锁定冲突源。</li><li>用二分法隔离冲突插件：把 BepInEx/plugins 里的近期新增文件先移到临时文件夹，每次只放回一半再测试启动，几轮就能精准找出不兼容版本。切忌把不同作品（例如把《AI少女》专用插件直接塞进 HS2，或混用早期旧版框架）的文件混装在一起；如果不清楚两款作品在底层结构与玩法上的区别，可以先参考 <a href="https://www.hoian360.com/ai-shoujo-vs-hs2.html?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1226">AI少女与 Honey Select 2 差异对比</a>。</li><li>检查通用黑屏与运行库问题：若移除插件后仍然秒退，说明问题出在系统运行库、显卡驱动或安全软件拦截上，请对照 <a href="https://www.hoian360.com/black-screen-crash.html?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1226">通用黑屏、白屏与 Unity 闪退排查清单</a> 补齐环境。</li></ol>
+<h2>三、场景卡打不开、角色丢失或道具全白怎么办</h2>
+<p>好不容易进了 Studio，读取别人分享或自己以前保存的场景卡时，却遇到进度条卡住、角色变成空白占位、灯光异常或服装全白，常见原因有三类：</p>
+<ol><li>缺失对应版本的道具包或材质插件：场景卡本身只记录坐标、动作与依赖索引，并不把几十 GB 的贴图都打包进单张 PNG 图片里。若缺少对应素材包，加载时就会跳过模型或提示缺失。</li><li>配置文件损坏或分辨率参数异常：如果此前调乱了工作室界面布局或快捷键配置，可先备份整个 UserData，再参考 <a href="https://www.hoian360.com/save-delete-reset.html?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1226">存档删除与默认配置重置指南</a> 仅重置相关配置文件，不要直接清空角色和场景目录。</li><li>显存瞬时爆满：超大型多角色场景在 8GB 以下显卡上极易触发显存溢出。建议先在空场景里把阴影、抗锯齿与后处理调低，再读取大场景，待构图完成后再按需拉高画质截图。</li></ol>
+<h2>四、日常维护建议与延伸阅读</h2>
+<p>想让 Studio 长期保持打开快、不崩溃，最有效的习惯是「增量管理」：每次只新增少量素材包并做好日期记录，确认启动正常后再继续扩充；同时将主力资源放在固态硬盘上。如果你也在关注 ILLGAMES 后续新作的配置与画面调优，可以顺带看看 <a href="https://www.hoian360.com/honeycome-guide.html?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1226">HoneyCome（蜜糖来袭）上手与排错指南</a>。</p>
+<p>在查阅海外技术文档、插件更新日志或英文报错帖时，如果遇到网络访问不稳定，可先配置可靠的科学上网工具（如 <a href="https://xiaoyaog.com/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1226">逍遥阁</a>）再检索日志关键字。更多 PC 端作品目录、故障排查与资料索引，可访问 <a href="https://www.hoian360.com/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1226">Illusion 游戏资料站</a> 以及持续整理的 <a href="https://illusiong.com/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1225">ILLUSION / ILLGAMES 中文专题主站</a>。</p>
+</body>
+</html>
