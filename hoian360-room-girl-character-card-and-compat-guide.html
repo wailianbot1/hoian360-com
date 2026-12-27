@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Room Girl 人物卡存放路径、导入不显示与多作兼容排查全指南</title>
+<meta name="description" content="Room Girl 人物卡存放路径、导入不显示与多作兼容排查全指南">
+<link rel="canonical" href="https://wailianbot1.github.io/hoian360-com/hoian360-room-girl-character-card-and-compat-guide.html">
+<meta name="robots" content="index, follow">
+<style>body{margin:0 auto;max-width:820px;padding:16px;background:#f6f8fb;color:#222;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}a{color:#1f5fbf}</style>
+</head>
+<body>
+<p><a href="https://wailianbot1.github.io/hoian360-com/">资料笔记</a></p>
+<h1>Room Girl 人物卡存放路径、导入不显示与多作兼容排查全指南</h1>
+<p>Room Girl 作为 I 社后期的都市生活与职场互动向 3D 作品，捏人精细度高、角色卡资源丰富，很多玩家上手后第一时间就会去导入自己喜欢的角色外观。但在实际操作中，最常见的问题集中在三点：人物卡到底该放在哪个文件夹、把 PNG 图片复制进去后列表里根本不显示、以及 Room Girl 人物卡能不能直接拿到 Honey Select 2（HS2）或 AI少女 里通用。本文结合 <a href="https://www.hoian360.com/room-girl.html?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1226">Room Girl 资料与上手指南</a> 的实测经验，把目录结构、失败原因和跨作兼容规则一次梳理清楚。</p>
+<p>声明：本文整理自 <a href="https://www.hoian360.com/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1226">Illusion游戏资料库</a> 的技术排查笔记，<strong>与 ILLUSION、ILLGAMES 无隶属关系</strong>；同时提醒，Room Girl、HS2 与 AI少女 均<strong>仅支持 PC（Windows），没有手机版</strong>，所有人物卡管理与游戏运行都需要在 Windows 电脑端完成。</p>
+<h2>一、Room Girl 人物卡正确存放路径与目录核对</h2>
+<p>I 社及后续作品的人物卡本质上是「携带角色数据块的 PNG 图片」，放错目录层级游戏就完全扫描不到。</p>
+<ol><li><strong>标准存放位置</strong>：在 Room Girl 游戏主目录下，依次找到 UserData\chara\female（女性角色卡）和 UserData\chara\male（男性角色卡）。将下载好的原图 PNG 文件直接放入对应子目录中即可。</li><li><strong>不要多套一层无用文件夹</strong>：虽然部分版本支持子文件夹分类，但如果你不小心把压缩包整个塞进去，或者把图片放在了 UserData\coordinate（服装卡目录）或 UserData\scene（场景目录）里，人物选择界面是不会读取的。</li><li><strong>区分存档与人物卡目录</strong>：进度存档通常位于 UserData\save 等独立目录，清理或迁移人物卡时切勿误删进度文件。想系统核对多部作品的存档与数据路径，可以参考 <a href="https://www.hoian360.com/save-location.html?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1226">I社多作存档位置与备份路径总表</a>。</li></ol>
+<h2>二、人物卡复制后不显示、缩略图空白或加载错位怎么排查</h2>
+<p>很多玩家明明把 PNG 放进了 female 目录，进游戏却看不到角色，或者导入后角色变成默认发型、衣服缺失，按以下四步排查基本都能定位：</p>
+<ol><li><strong>检查 PNG 元数据是否被二次压缩破坏</strong>：这是最高发的原因。只要图片经过聊天软件「非原图发送」、网页右键另存为缩略图、或者被截图工具重新保存过，文件尾部的角色参数数据就会被彻底抹掉，只剩一张普通图片。解决方法是只保留原始无损 PNG 文件（通常体积在数百 KB 到数 MB，且未经过社交软件压缩）。</li><li><strong>确认性别目录没有放反</strong>：把女性卡放进 male 目录或把服装卡放进 chara 目录，列表都不会显示。打开图片确认卡片类型，再放回正确子目录。</li><li><strong>排查缺失 MOD 与插件依赖</strong>：如果列表里能看到缩略图，但点击载入后头发消失、饰品浮空或服装变透明，说明制作这张人物卡时用到了第三方服装、发型、纹身或骨骼插件，而你本地环境里缺少对应扩展包。排查方法可对照 <a href="https://www.hoian360.com/hs2-character-card.html?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1226">人物卡导入不显示与缺件排查顺序</a>。</li><li><strong>中文路径与读写权限问题</strong>：如果游戏装在含中文的路径或受系统保护的 Program Files 目录下，游戏可能无法正常读取新增文件。建议将游戏移至纯英文根目录并用管理员权限启动；若导入时直接触发卡死或闪退，可结合 <a href="https://www.hoian360.com/black-screen-crash.html?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1226">黑屏与闪退通用排查指南</a> 检查插件冲突。</li></ol>
+<h2>三、Room Girl 人物卡能在 HS2 / AI少女 / HoneyCome 里通用吗？</h2>
+<p>这是搜索引擎里热度很高的疑问，结论需要分情况看，切忌直接强行复制混用：</p>
+<ol><li><strong>与 HS2 / AI少女 的兼容情况</strong>：Room Girl 的底层角色数据结构与 HS2、AI少女 并非完全一致，直接把 Room Girl 人物卡丢进 HS2 或 AI少女 目录，通常会出现无法识别、版本提示不匹配或面部参数严重错位。反之亦然，即使借助社区转换思路，材质、光影和服装编号也往往需要重新微调。</li><li><strong>与 HoneyCome（蜜糖来袭）的区别</strong>：HoneyCome 属于后续新作体系，角色框架和材质管线进一步调整，和 Room Girl 的卡片同样不建议直接混放。想了解新作的硬件门槛与上手差异，可以查看 <a href="https://www.hoian360.com/honeycome-guide.html?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1226">HoneyCome（蜜糖来袭）新手配置与上手指南</a>。</li><li><strong>稳妥的跨作管理习惯</strong>：最省心的做法是按作品单独建立备份目录（例如按 Room Girl、HS2、AI少女 分别归档原图卡片与对应插件清单），每次大改 MOD 前先完整打包备份 UserData 文件夹，避免不同作品的卡片混在一起导致反复报错。</li></ol>
+<h2>四、网络资料查阅与延伸阅读</h2>
+<p>在检索海外人物卡元数据说明、插件依赖表或技术排错文档时，如果遇到外网访问不稳定、页面打不开的情况，可以借助可靠的科学上网工具保持连接顺畅，入口参考 <a href="https://xiaoyaog.com/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1226">逍遥阁</a>。如果你想一站式查看 Room Girl、HS2、AI少女 及更多经典 PC 作品的整合资料与排查攻略，可以访问 <a href="https://illusiong.com/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1226">Illusion 游戏资料导航</a> 或回到 <a href="https://www.hoian360.com/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1226">Illusion游戏资料库首页</a> 继续查阅。</p>
+</body>
+</html>
