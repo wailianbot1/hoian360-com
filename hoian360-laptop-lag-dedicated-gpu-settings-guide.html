@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>笔记本玩 AI少女、HS2 卡顿掉帧怎么办？指定独立显卡、电源模式、分辨率与帧率设置完整指南</title>
+<meta name="description" content="笔记本玩 AI少女、HS2 卡顿掉帧怎么办？指定独立显卡、电源模式、分辨率与帧率设置完整指南">
+<link rel="canonical" href="https://wailianbot1.github.io/hoian360-com/hoian360-laptop-lag-dedicated-gpu-settings-guide.html">
+<meta name="robots" content="index, follow">
+<style>body{margin:0 auto;max-width:820px;padding:16px;background:#f6f8fb;color:#222;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}a{color:#1f5fbf}</style>
+</head>
+<body>
+<p><a href="https://wailianbot1.github.io/hoian360-com/">资料笔记</a></p>
+<h1>笔记本玩 AI少女、HS2 卡顿掉帧怎么办？指定独立显卡、电源模式、分辨率与帧率设置完整指南</h1>
+<p>在百度和必应里，“笔记本玩 AI少女 卡”“HS2 掉帧严重”“I社游戏 用的是核显”这类搜索一直很多。笔记本的硬件其实未必不够，常见的问题是游戏没有跑在独立显卡上、电源模式限制了性能，或者分辨率和画质开得过高。本文按“先确认、再设置、最后优化”的顺序，把笔记本玩 AI少女、Honey Select 2（甜心选择2）、HoneyCome 卡顿的处理方法整理成一份清单。</p>
+<p>声明：本文整理自 <a href="https://www.hoian360.com/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1228">Illusion游戏资料库</a> 的技术排查笔记，<strong>与 ILLUSION、ILLGAMES 无隶属关系</strong>；文中提到的作品均<strong>仅支持 PC（Windows），没有手机版</strong>，平板和手机都无法运行。</p>
+<h2>一、先确认配置是否达到最低要求</h2>
+<p>动手设置之前，先打开“任务管理器 → 性能”，记下显卡型号、显存和内存大小，再对照 <a href="https://www.hoian360.com/illusion-system-requirements.html?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1228">I社游戏电脑配置要求</a>。一般来说，AI少女和 HS2 建议独立显卡加 16GB 内存；HoneyCome 画面更新，对显卡要求更高。只有核显、内存 8GB 的轻薄本，能打开但很难流畅，后面的设置只能尽量改善。</p>
+<h2>二、让游戏使用独立显卡</h2>
+<p>双显卡笔记本默认可能用核显运行游戏，这是最常见的掉帧原因。</p>
+<ol>
+<li>打开 Windows“设置 → 系统 → 显示 → 图形”。</li>
+<li>点“浏览”，分别添加游戏主程序和 Studio 工作室程序（两个都要加）。</li>
+<li>选中后点“选项”，设为“高性能”，保存后重启游戏。</li>
+<li>也可以在 NVIDIA 控制面板“管理 3D 设置 → 程序设置”里，把首选图形处理器设为“高性能 NVIDIA 处理器”。</li>
+</ol>
+<p>设置完后，在任务管理器里看游戏运行时独立显卡的占用率，有明显占用说明已经生效。</p>
+<h2>三、电源模式和散热</h2>
+<ul>
+<li>玩游戏时务必插上电源，电池供电时很多笔记本会自动降频。</li>
+<li>Windows 电源模式选“最佳性能”；厂商自带的控制软件（性能模式、狂暴模式等）也切到高性能档。</li>
+<li>长时间游戏后变卡，往往是过热降频。清理出风口灰尘、用散热底座、避免放在床上或腿上，都能明显改善。</li>
+</ul>
+<h2>四、分辨率、画质与帧率设置</h2>
+<ul>
+<li><strong>分辨率</strong>：笔记本屏幕常见 1920×1080 或更高，卡顿时先降到 1600×900 或 1280×720 试试，帧率会立刻提升。</li>
+<li><strong>画质档位</strong>：阴影、抗锯齿、景深和后期效果最吃性能，优先调低这几项。</li>
+<li><strong>垂直同步与帧率上限</strong>：开启垂直同步或把帧率限制在 60，可以减少画面撕裂，也能降低发热。</li>
+<li><strong>窗口模式</strong>：全屏通常比窗口化更流畅；如果切屏出现黑屏，可以参考 <a href="https://www.hoian360.com/black-screen-crash.html?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1228">黑屏与闪退排查清单</a>。</li>
+</ul>
+<h2>五、插件、MOD 和后台程序</h2>
+<p>装了大量插件或高清 MOD 的整合版，加载和运行都会更吃配置。笔记本建议只保留必要的插件；Studio 场景里物体太多也会掉帧，可以分场景保存。具体方法可以看 <a href="https://www.hoian360.com/studio-startup.html?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1228">Studio 启动卡住与场景卡顿排查</a>。另外关闭浏览器、录屏和下载软件等后台程序，也能空出不少内存。</p>
+<h2>六、驱动和系统</h2>
+<p>到显卡厂商网站下载最新驱动，不要只依赖系统自动更新；同时安装好 Visual C++ 与 DirectX 运行库。游戏建议放在固态硬盘的英文路径里，读取场景和角色卡会快很多。</p>
+<h2>七、改设置前先备份</h2>
+<p>调整画质和插件之前，先把 UserData 文件夹复制一份，里面有角色卡、场景和截图，出问题能马上恢复。各作品存档在哪里，可以查 <a href="https://www.hoian360.com/save-location.html?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1228">I社游戏存档位置大全</a>。</p>
+<h2>小结</h2>
+<p>笔记本卡顿按“确认配置 → 指定独显 → 高性能电源与散热 → 降分辨率与阴影 → 精简插件 → 更新驱动”的顺序处理，多数情况都能明显改善。想了解各部作品的区别，可以看 <a href="https://www.hoian360.com/illusion-games-list.html?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1228">Illusion 游戏作品清单</a>；最新中文版本与完整资料请访问 <a href="https://illusiong.com/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1228">Illusion 游戏中文资料主站</a>。资料站打开较慢时，可参考 <a href="https://xiaoyaog.com/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1228">网络加速方案</a>。</p>
+<p>再次说明：本文与 ILLUSION、ILLGAMES 无隶属关系；游戏仅支持 PC（Windows），没有手机版。</p>
+</body>
+</html>
